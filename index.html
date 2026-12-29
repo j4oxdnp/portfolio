@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>João Pedro Diniz — Infrastructure Specialist · Cloud & Networking</title>
+<title>João Pedro Diniz — Infrastructure Specialist · AWS, FinOps &amp; Observability</title>
+<meta name="description" content="Portfólio e CV de João Pedro Diniz, Especialista de Infraestrutura: AWS, FinOps automatizado, Terraform, observabilidade e segurança em ambientes híbridos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
     --panel:#0f172a;
     --panel2:#0c1424;
     --line:#1b2942;
-    --line2:#243busse;
+    --line2:#243b5e;
     --txt:#e8eefb;
     --muted:#93a4c4;
     --dim:#5c6f92;
@@ -129,7 +130,9 @@
   .job li::before{content:"▸";position:absolute;left:0;color:var(--net);font-size:12px;top:1px}
   .metric{color:var(--cyan);font-weight:600;font-family:'JetBrains Mono',monospace;font-size:.92em;background:rgba(34,211,238,.08);padding:1px 5px;border-radius:5px}
   .val-inline{color:var(--red);font-weight:600;background:var(--redbg);border:1px dashed var(--red);padding:0 5px;border-radius:5px;font-size:.9em}
-  .collapsed{display:none}
+  .job .jl{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);margin-top:16px}
+  .job .jl+div ul{margin-top:7px}
+  .collapsed{display:none !important}
   .more-btn{margin-top:6px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:12.3px;padding:8px 14px;border-radius:9px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:.2s}
   .more-btn:hover{border-color:var(--cyan);color:var(--cyan)}
 
@@ -145,7 +148,7 @@
   .proj h3{font-family:'Sora',sans-serif;font-size:16px;font-weight:700}
   .proj .ptag{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--violet)}
   .proj p{font-size:13.3px;color:var(--muted);margin-bottom:11px}
-  .arch{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:11px;overflow-x:auto;white-space:nowrap}
+  .arch{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:11px;line-height:1.65}
   .feat{display:grid;gap:4px;margin-bottom:12px}
   .feat li{list-style:none;font-size:12.6px;color:var(--muted);padding-left:17px;position:relative}
   .feat li::before{content:"◈";position:absolute;left:0;color:var(--green);font-size:10px;top:2px}
@@ -180,6 +183,50 @@
   .tag-dots{display:flex;gap:6px;margin-top:12px;min-height:8px}
   .tag-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer;transition:.2s}
   .tag-dots i.on{background:var(--cyan);box-shadow:0 0 7px var(--glow)}
+
+  /* skills: cloud card spans the row */
+  .skill-card.wide{grid-column:1/-1}
+  .skill-card.wide .tags{min-height:0}
+  .skill-card.wide .tag.hot{color:var(--cyan);border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.07)}
+  .subhead:first-of-type{margin-top:0}
+
+  /* flagship project */
+  .flag{background:linear-gradient(180deg,#101c36,var(--panel2));border:1px solid rgba(34,211,238,.35);border-radius:18px;padding:26px;margin-bottom:16px;position:relative;overflow:hidden}
+  .flag h3{font-family:'Sora',sans-serif;font-size:clamp(19px,2.6vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  .flag .ptag{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#a78bfa;margin-top:3px}
+  .flag-top{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start}
+  .flag-top p{font-size:14.6px;color:var(--muted);margin-top:14px;max-width:660px}
+  .flag-num{text-align:right}
+  .flag-num b{display:block;font-family:'Sora',sans-serif;font-size:clamp(42px,6vw,60px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--green)}
+  .flag-num span{font-size:12.3px;color:var(--muted)}
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin:24px 0 20px}
+  .pstep{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .pstep h4{font-family:'Sora',sans-serif;font-size:13.5px;font-weight:600;margin-bottom:9px}
+  .pstep:not(:last-child)::before{content:"";position:absolute;left:100%;top:50%;width:30px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--net))}
+  .pstep:not(:last-child)::after{content:"";position:absolute;left:100%;top:calc(50% - 3px);width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--glow);animation:flow 2.4s linear infinite}
+  .pstep:nth-child(2)::after{animation-delay:.5s}
+  .pstep:nth-child(3)::after{animation-delay:1s}
+  @keyframes flow{0%{transform:translateX(-2px);opacity:0}20%,80%{opacity:1}100%{transform:translateX(24px);opacity:0}}
+  .flag .feat{grid-template-columns:1fr 1fr;gap:6px 24px;margin:0}
+  .flag .feat li{font-size:13.2px}
+  @media(max-width:800px){
+    .flag{padding:20px}
+    .flag-top{grid-template-columns:1fr;gap:16px}
+    .flag-num{text-align:left}
+    .pipe{grid-template-columns:1fr;gap:24px}
+    .pstep:not(:last-child)::before{left:50%;top:100%;width:2px;height:24px}
+    .pstep:not(:last-child)::after{left:calc(50% - 3px);top:100%;animation-name:flowv}
+    .flag .feat{grid-template-columns:1fr}
+  }
+  @keyframes flowv{0%{transform:translateY(-2px);opacity:0}20%,80%{opacity:1}100%{transform:translateY(18px);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.pstep::after,.brand .node{animation:none !important}.reveal{transition:none}html{scroll-behavior:auto}}
+
+  /* own platforms */
+  .app{padding:0;display:flex;flex-direction:column}
+  .app .shot{display:block;width:100%;height:auto;aspect-ratio:1080/622;border-bottom:1px solid var(--line)}
+  .app .in{padding:20px}
+  .app .status{margin-left:auto;font-size:10px;padding:2px 7px}
+  .proj-grid .proj:last-child:nth-child(odd){grid-column:1/-1}
 
   .twocol{display:grid;grid-template-columns:1fr 1fr;gap:26px}
   @media(max-width:780px){.twocol{grid-template-columns:1fr}}
@@ -227,42 +274,49 @@
 
 <div class="wrap">
   <header class="hero">
-    <div class="kicker"><span data-pt>PORTFÓLIO &amp; CV · ATUALIZADO EM 2026</span><span data-en>PORTFOLIO &amp; CV · UPDATED 2026</span></div>
+    <div class="kicker"><span data-pt>PORTFÓLIO &amp; CV · 2027</span><span data-en>PORTFOLIO &amp; CV · 2027</span></div>
     <h1>João Pedro <span class="grad">Diniz</span></h1>
-    <div class="role">Infrastructure Specialist<span class="sep">/</span>Cloud<span class="sep">·</span>Networking<span class="sep">·</span>Observability<span class="sep">·</span>Security</div>
+    <div class="role">Infrastructure Specialist<span class="sep">/</span>AWS Cloud<span class="sep">·</span>FinOps<span class="sep">·</span>Observability<span class="sep">·</span>Security</div>
     <div class="hero-meta">
-      <span class="chip"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>Campinas, SP — Brasil</span>
-      <span class="chip"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25M6.75 17.25L1.5 12l5.25-5.25"/></svg><a href="https://github.com/j4oxdnp/j4oxdnp" target="_blank">github.com/j4oxdnp</a></span>
+      <span class="chip"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg><span data-pt>Campinas, SP — Brasil</span><span data-en>Campinas, SP — Brazil</span></span>
+      <span class="chip"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25M6.75 17.25L1.5 12l5.25-5.25"/></svg><a href="https://github.com/j4oxdnp" target="_blank">github.com/j4oxdnp</a></span>
       <span class="chip"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg><a href="https://www.linkedin.com/in/joao-biscassi" target="_blank">linkedin.com/in/joao-biscassi</a></span>
     </div>
     <div class="cta">
       <a class="btn primary" href="#projects"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg><span data-pt>Ver projetos</span><span data-en>See projects</span></a>
-      <a class="btn ghost" href="https://github.com/j4oxdnp/j4oxdnp" target="_blank"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25M6.75 17.25L1.5 12l5.25-5.25"/></svg>GitHub</a>
+      <a class="btn ghost" href="https://github.com/j4oxdnp" target="_blank"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25M6.75 17.25L1.5 12l5.25-5.25"/></svg>GitHub</a>
       <a class="btn ghost" href="CV-JoaoPedro-PT.pdf" download><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg><span data-pt>Baixar CV · PT</span><span data-en>Download CV · PT</span></a>
       <a class="btn ghost" href="CV-JoaoPedro-EN.pdf" download><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg><span data-pt>CV · EN</span><span data-en>CV · EN</span></a>
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="num">11<small>+</small></div><div class="lbl"><span data-pt>anos em TI &amp; Infra</span><span data-en>years in IT &amp; Infra</span></div></div>
-      <div class="stat"><div class="num">AWS</div><div class="lbl"><span data-pt>Cloud Practitioner Certified</span><span data-en>Cloud Practitioner Certified</span></div></div>
-      <div class="stat"><div class="num">20<small>+</small></div><div class="lbl"><span data-pt>projetos &amp; implantações</span><span data-en>projects &amp; deployments</span></div></div>
-      <div class="stat"><div class="num">30<small>+</small></div><div class="lbl"><span data-pt>cursos &amp; certificações</span><span data-en>courses &amp; certifications</span></div></div>
+      <div class="stat"><div class="num">12<small>+</small></div><div class="lbl"><span data-pt>anos em TI &amp; Infra, evoluindo em Cloud com práticas de SRE e DevOps</span><span data-en>years in IT &amp; Infra, growing in Cloud with SRE and DevOps practices</span></div></div>
+      <div class="stat"><div class="num">−33<small>%</small></div><div class="lbl"><span data-pt>na fatura mensal da AWS, ago → nov/2026</span><span data-en>on the monthly AWS bill, Aug → Nov 2026</span></div></div>
+      <div class="stat"><div class="num">30<small>+</small></div><div class="lbl"><span data-pt>projetos &amp; implantações</span><span data-en>projects &amp; deployments</span></div></div>
+      <div class="stat"><div class="num">AWS</div><div class="lbl">Cloud Practitioner Certified</div></div>
     </div>
   </header>
 
   <section id="about" class="reveal">
     <div class="sec-head"><span class="sec-idx">01</span><span class="sec-title"><span data-pt>Perfil</span><span data-en>Profile</span></span><span class="sec-line"></span></div>
-    <p class="about" data-pt>Especialista de Infraestrutura e <b>Líder Técnico</b> apaixonado por resolver desafios complexos de infraestrutura, redes e automação. Experiência sólida em <b>ambientes híbridos</b> (on-premises e cloud), virtualização, redes e observabilidade. Foco na construção de ambientes <b>eficientes, seguros e escaláveis</b>, aplicando práticas modernas de Cloud (AWS), monitoramento inteligente (Zabbix, Grafana, LibreNMS), acesso remoto seguro e integração entre plataformas Microsoft e Linux. Em <b>evolução constante para SRE / DevOps</b>.</p>
-    <p class="about" data-en>Infrastructure Specialist and <b>Technical Lead</b> passionate about solving complex infrastructure, networking, and automation challenges. Solid experience in <b>hybrid environments</b> (on-premises and cloud), virtualization, networking, and observability. Focused on building <b>efficient, secure, and scalable</b> environments through modern Cloud (AWS) practices, smart monitoring (Zabbix, Grafana, LibreNMS), secure remote access, and integration between Microsoft and Linux platforms. <b>Constantly evolving toward SRE / DevOps</b>.</p>
+    <p class="about" data-pt>Especialista de Infraestrutura e <b>Líder Técnico</b>, com mais de <b>12 anos em TI e infraestrutura</b> e foco atual em <b>AWS</b>: FinOps automatizado, infraestrutura como código, recuperação de desastres e segurança na borda. Trabalho em <b>ambientes híbridos</b> (on-premises e cloud), unindo plataformas Microsoft e Linux, virtualização, redes e observabilidade com Zabbix e Grafana. Gosto de transformar rotina manual em <b>processo que roda sozinho e se explica pelos dados</b>. Em evolução constante em <b>Cloud</b>, com práticas de <b>SRE e DevOps</b>.</p>
+    <p class="about" data-en>Infrastructure Specialist and <b>Technical Lead</b> with over <b>12 years in IT and infrastructure</b>, currently focused on <b>AWS</b>: automated FinOps, infrastructure as code, disaster recovery and edge security. I work across <b>hybrid environments</b> (on-premises and cloud), bringing together Microsoft and Linux platforms, virtualization, networking, and observability with Zabbix and Grafana. I like turning manual routines into <b>processes that run on their own and explain themselves through data</b>. Constantly growing in <b>Cloud</b>, with <b>SRE and DevOps</b> practices.</p>
   </section>
 
   <section id="skills" class="reveal">
     <div class="sec-head"><span class="sec-idx">02</span><span class="sec-title"><span data-pt>Competências Técnicas</span><span data-en>Technical Skills</span></span><span class="sec-line"></span></div>
     <div class="legend">
-      <span class="lg"><span class="swatch sw-core"></span><span data-pt>Consolidado</span><span data-en>Confirmed</span></span>
+      <span class="lg"><span class="swatch sw-core"></span><span data-pt>Consolidado</span><span data-en>Established</span></span>
       <span class="lg"><span class="swatch sw-dev"></span><span data-pt><b style="color:#f5b301">Amarelo + ◐</b> = em desenvolvimento / implantação</span><span data-en><b style="color:#f5b301">Amber + ◐</b> = in development / rollout</span></span>
     </div>
     <div class="skill-grid">
+      <div class="skill-card wide">
+        <h3><span class="ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/></svg></span>AWS, Cloud &amp; FinOps</h3>
+        <div class="tags">
+          <span class="tag hot">AWS</span><span class="tag hot">FinOps</span><span class="tag hot">Cost and Usage Report</span><span class="tag hot">Cost Optimization Hub</span><span class="tag hot">Savings Plans</span><span class="tag hot">Terraform</span><span class="tag hot">IaC</span><span class="tag hot">ECS Fargate</span><span class="tag hot">Lambda</span><span class="tag hot">EventBridge</span><span class="tag hot">WAF</span><span class="tag hot">GuardDuty</span><span class="tag hot">IAM multi-account</span><span class="tag hot">AWS Backup</span>
+          <span class="tag">EC2/ECS</span><span class="tag">S3/IAM/RDS</span><span class="tag">VPC</span><span class="tag">Load Balancer</span><span class="tag">Auto Scaling</span><span class="tag">Route 53</span><span class="tag">CloudFormation</span><span class="tag">CloudWatch</span><span class="tag">CloudTrail</span><span class="tag">SNS</span><span class="tag">SQS</span><span class="tag">SES</span><span class="tag">EFS</span><span class="tag">ACM</span><span class="tag">Lightsail</span><span class="tag">Azure</span><span class="tag">Rundeck</span><span class="tag">Rancher</span>
+        </div>
+      </div>
       <div class="skill-card">
         <h3><span class="ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 17.25v-.228a4.5 4.5 0 00-.12-1.03l-2.268-9.64a3.375 3.375 0 00-3.285-2.602H7.923a3.375 3.375 0 00-3.285 2.602l-2.268 9.64a4.5 4.5 0 00-.12 1.03v.228m19.5 0a3 3 0 01-3 3H5.25a3 3 0 01-3-3m19.5 0a3 3 0 00-3-3H5.25a3 3 0 00-3 3m16.5 0h.008v.008h-.008v-.008zm-3 0h.008v.008h-.008v-.008z"/></svg></span><span data-pt>Infraestrutura &amp; Servidores</span><span data-en>Infrastructure &amp; Servers</span></h3>
         <div class="tags">
@@ -293,19 +347,13 @@
       <div class="skill-card">
         <h3><span class="ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg></span><span data-pt>Segurança</span><span data-en>Security</span></h3>
         <div class="tags">
-          <span class="tag">SentinelOne XDR</span><span class="tag">Trend Vision One</span><span class="tag">pfSense</span><span class="tag">Sophos</span><span class="tag">Firewall</span><span class="tag">LDAP/AD</span><span class="tag">MFA/TOTP</span><span class="tag">SSO/SAML</span><span class="tag">Entra ID</span><span class="tag">Fail2Ban</span><span class="tag">SIEM</span><span class="tag">Hardening/CIS</span><span class="tag">SSL/TLS</span><span class="tag"><span data-pt>RBAC (grupos)</span><span data-en>RBAC (groups)</span></span><span class="tag">PoLP</span><span class="tag">VPN</span><span class="tag">LGPD</span><span class="tag">ManageEngine</span><span class="tag dev">HashiCorp Vault</span>
+          <span class="tag">EDR / XDR</span><span class="tag">Trend Vision One</span><span class="tag">pfSense</span><span class="tag">Sophos</span><span class="tag">Firewall</span><span class="tag">LDAP/AD</span><span class="tag">MFA/TOTP</span><span class="tag">SSO/SAML</span><span class="tag">Entra ID</span><span class="tag">Fail2Ban</span><span class="tag">SIEM</span><span class="tag">Hardening/CIS</span><span class="tag">SSL/TLS</span><span class="tag"><span data-pt>RBAC (grupos)</span><span data-en>RBAC (groups)</span></span><span class="tag">PoLP</span><span class="tag">VPN</span><span class="tag">LGPD</span><span class="tag">ManageEngine</span>
         </div>
       </div>
       <div class="skill-card">
         <h3><span class="ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg></span><span data-pt>Automação &amp; Serviços</span><span data-en>Automation &amp; Services</span></h3>
         <div class="tags">
-          <span class="tag">PowerShell</span><span class="tag">Shell Script</span><span class="tag">Bash</span><span class="tag">Power Automate</span><span class="tag">Power Automate Desktop</span><span class="tag">Microsoft Forms</span><span class="tag">Git</span><span class="tag">Nginx</span><span class="tag">IIS</span><span class="tag">MySQL/MariaDB</span><span class="tag">Oxidized</span><span class="tag">GLPI</span><span class="tag">Jira</span><span class="tag">ITIL</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h3><span class="ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/></svg></span>Cloud &amp; DevOps</h3>
-        <div class="tags">
-          <span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">EC2/ECS/EKS</span><span class="tag">CloudWatch</span><span class="tag">VPC</span><span class="tag">Lightsail</span><span class="tag">FinOps</span><span class="tag">IaC</span><span class="tag">Terraform</span><span class="tag">S3/IAM/RDS</span><span class="tag">Route 53</span><span class="tag">CloudFormation</span><span class="tag">WAF</span><span class="tag">Load Balancer</span><span class="tag">Auto Scaling</span><span class="tag">SES</span><span class="tag">SQS</span><span class="tag">GuardDuty</span><span class="tag">CloudTrail</span><span class="tag">Rundeck</span><span class="tag">Rancher</span>
+          <span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Microsoft Graph</span><span class="tag">Shell Script</span><span class="tag">Bash</span><span class="tag">Power Automate</span><span class="tag">Power Automate Desktop</span><span class="tag">Microsoft Forms</span><span class="tag">Git</span><span class="tag">Nginx</span><span class="tag">IIS</span><span class="tag">MySQL/MariaDB</span><span class="tag">Oxidized</span><span class="tag">GLPI</span><span class="tag">Jira</span><span class="tag">ITIL</span>
         </div>
       </div>
     </div>
@@ -313,7 +361,149 @@
 
   <section id="projects" class="reveal">
     <div class="sec-head"><span class="sec-idx">03</span><span class="sec-title"><span data-pt>Projetos em Destaque</span><span data-en>Featured Projects</span></span><span class="sec-line"></span></div>
+    <div class="subhead">AWS &amp; Cloud</div>
+    <div class="flag">
+      <div class="flag-top">
+        <div>
+          <div class="proj-top" style="margin-bottom:0"><span class="proj-ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg></span><div><h3><span data-pt>FinOps automatizado na AWS</span><span data-en>Automated FinOps on AWS</span></h3><div class="ptag">FinOps · Python · Terraform · Fargate · 2026</div></div></div>
+          <p data-pt>Plataforma própria que transforma a fatura da AWS em decisão. Coleta os dados de custo, descobre a qual sistema cada recurso pertence, publica painéis e relatórios e aponta o que cortar, sem planilha manual e sem depender do notebook de ninguém.</p>
+          <p data-en>An in-house platform that turns the AWS bill into decisions. It collects cost data, works out which system each resource belongs to, publishes dashboards and reports, and points out what to cut, with no manual spreadsheets and no dependency on anyone's laptop.</p>
+        </div>
+        <div class="flag-num"><b>−33%</b><span data-pt>na fatura mensal,<br>ago → nov/2026</span><span data-en>on the monthly bill,<br>Aug → Nov 2026</span></div>
+      </div>
+      <div class="pipe">
+        <div class="pstep"><h4><span data-pt>1 · Fontes</span><span data-en>1 · Sources</span></h4><div class="stack"><span class="stk">Cost and Usage Report</span><span class="stk">S3</span><span class="stk">AWS APIs</span><span class="stk">Cost Optimization Hub</span></div></div>
+        <div class="pstep"><h4><span data-pt>2 · Coleta automatizada</span><span data-en>2 · Automated collection</span></h4><div class="stack"><span class="stk">ECS Fargate</span><span class="stk">Terraform</span><span class="stk">IAM roles</span><span class="stk">Python</span></div></div>
+        <div class="pstep"><h4><span data-pt>3 · Base e atribuição</span><span data-en>3 · Dataset &amp; attribution</span></h4><div class="stack"><span class="stk">Tags</span><span class="stk"><span data-pt>Nome e tipo</span><span data-en>Name &amp; type</span></span><span class="stk"><span data-pt>Quem criou</span><span data-en>Creator</span></span><span class="stk"><span data-pt>Regras em CSV</span><span data-en>CSV rules</span></span></div></div>
+        <div class="pstep"><h4><span data-pt>4 · Entrega</span><span data-en>4 · Delivery</span></h4><div class="stack"><span class="stk"><span data-pt>Painel web</span><span data-en>Web dashboard</span></span><span class="stk"><span data-pt>TVs do time</span><span data-en>Team TVs</span></span><span class="stk"><span data-pt>Deck executivo</span><span data-en>Executive deck</span></span><span class="stk"><span data-pt>Plano de ação</span><span data-en>Action plan</span></span></div></div>
+      </div>
+      <ul class="feat">
+        <li><span data-pt>Produção e homologação apuradas em separado, sem misturar números</span><span data-en>Production and staging measured separately, never mixing numbers</span></li>
+        <li><span data-pt>Cada recurso ligado a um sistema, com fila do que ainda não tem dono</span><span data-en>Every resource mapped to a system, with a queue for what has no owner yet</span></li>
+        <li><span data-pt>Só mês fechado entra em comparação; mês em curso vira projeção</span><span data-en>Only closed months are compared; the current month becomes a projection</span></li>
+        <li><span data-pt>Tags geradas como código Terraform a partir da própria apuração</span><span data-en>Tags generated as Terraform code from the analysis itself</span></li>
+        <li><span data-pt>Savings Plans, conversão de discos para gp3, rightsizing e limpeza de snapshots</span><span data-en>Savings Plans, gp3 volume conversion, rightsizing and snapshot cleanup</span></li>
+        <li><span data-pt>Sem access keys nas máquinas: a coleta usa roles do IAM</span><span data-en>No access keys on machines: collection runs on IAM roles</span></li>
+      </ul>
+    </div>
     <div class="proj-grid">
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992V4.356M2.985 19.644v-4.992h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg></span>
+          <div><h3><span data-pt>Disaster Recovery como código</span><span data-en>Disaster Recovery as Code</span></h3><div class="ptag"><span data-pt>Continuidade · ERP na AWS</span><span data-en>Continuity · ERP on AWS</span></div></div>
+        </div>
+        <p data-pt>Ambiente de ERP completo (aplicação, jobs, portais, banco e terminal servers) descrito em Terraform, pronto para ser recriado a partir das imagens diárias quando for preciso, sem manter uma cópia ligada.</p>
+        <p data-en>Complete ERP environment (application, jobs, portals, database and terminal servers) described in Terraform, ready to be rebuilt from daily images when needed, without keeping a running copy.</p>
+        <div class="arch">AMI + Snapshots → Terraform → <span data-pt>Mesma região ou outra</span><span data-en>Same or another region</span> → <span data-pt>Validação</span><span data-en>Validation</span></div>
+        <ul class="feat">
+          <li><span data-pt>Seleciona a imagem mais recente de cada servidor</span><span data-en>Picks the latest image of each server</span></li>
+          <li><span data-pt>Custo só no acionamento, sem ambiente parado</span><span data-en>Cost only when triggered, no idle environment</span></li>
+          <li><span data-pt>Runbook para que outra pessoa do time consiga executar</span><span data-en>Runbook so anyone on the team can execute it</span></li>
+        </ul>
+        <div class="stack"><span class="stk">Terraform</span><span class="stk">EC2</span><span class="stk">AMI</span><span class="stk">EBS Snapshots</span><span class="stk">VPC</span><span class="stk">Runbook</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg></span>
+          <div><h3><span data-pt>Hardening de aplicações web com AWS WAF</span><span data-en>Web App Hardening with AWS WAF</span></h3><div class="ptag"><span data-pt>Segurança de borda</span><span data-en>Edge Security</span></div></div>
+        </div>
+        <p data-pt>Camada de proteção para portais publicados atrás de ALB, com regras próprias, bloqueio geográfico e limite de requisições. As regras são ajustadas com tráfego real, passando de contagem para bloqueio.</p>
+        <p data-en>Protection layer for portals published behind an ALB, with custom rules, geo-blocking and rate limiting. Rules are tuned against real traffic, moving from count to block.</p>
+        <div class="arch">Internet → ALB → AWS WAF (<span data-pt>regras</span><span data-en>rules</span> · geo · rate limit) → App · SNS</div>
+        <ul class="feat">
+          <li><span data-pt>Escopo por host: protege um portal sem afetar os demais do mesmo ALB</span><span data-en>Host-scoped: protects one portal without touching others on the same ALB</span></li>
+          <li><span data-pt>Aplicação e reversão por script em Python</span><span data-en>Python-scripted rollout and rollback</span></li>
+          <li><span data-pt>Alarmes via SNS e revisão periódica dos logs</span><span data-en>SNS alarms and periodic log reviews</span></li>
+        </ul>
+        <div class="stack"><span class="stk">AWS WAF</span><span class="stk">ALB</span><span class="stk">SNS</span><span class="stk">CloudWatch</span><span class="stk">Python</span><span class="stk">IIS Logs</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></span>
+          <div><h3><span data-pt>Alertas de ameaça multirregião</span><span data-en>Multi-Region Threat Alerting</span></h3><div class="ptag"><span data-pt>Detecção · Serverless</span><span data-en>Detection · Serverless</span></div></div>
+        </div>
+        <p data-pt>Módulo Terraform reutilizável que leva os achados do GuardDuty de cada região até a caixa do time em formato legível, com severidade, recurso afetado e link direto para o console.</p>
+        <p data-en>Reusable Terraform module that delivers GuardDuty findings from each region to the team inbox in a readable format, with severity, affected resource and a direct console link.</p>
+        <div class="arch">GuardDuty → EventBridge → Lambda → SNS (KMS) → Email</div>
+        <ul class="feat">
+          <li><span data-pt>Um módulo, várias regiões, via provider aliases</span><span data-en>One module, many regions, through provider aliases</span></li>
+          <li><span data-pt>Severidade mínima configurável</span><span data-en>Configurable minimum severity</span></li>
+          <li><span data-pt>Permissões mínimas e criptografia com chave própria</span><span data-en>Least-privilege permissions and customer-managed encryption</span></li>
+        </ul>
+        <div class="stack"><span class="stk">Terraform</span><span class="stk">GuardDuty</span><span class="stk">EventBridge</span><span class="stk">Lambda</span><span class="stk">Python</span><span class="stk">SNS</span><span class="stk">KMS</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg></span>
+          <div><h3><span data-pt>Segmentação de acesso multi-conta</span><span data-en>Multi-Account Access Segmentation</span></h3><div class="ptag"><span data-pt>Identidade &amp; Governança</span><span data-en>Identity &amp; Governance</span></div></div>
+          <span class="wip"><span data-pt>EM DESENVOLVIMENTO</span><span data-en>IN PROGRESS</span></span>
+        </div>
+        <p data-pt>Desenho de acesso entre contas de produção, homologação e desenvolvimento, com papéis por perfil de trabalho, MFA e um padrão único de tags que também alimenta o FinOps.</p>
+        <p data-en>Access design across production, staging and development accounts, with roles per job profile, MFA and a single tagging standard that also feeds FinOps.</p>
+        <div class="arch"><span data-pt>Usuário</span><span data-en>User</span> + MFA → Switch Role → <span data-pt>Leitura · Desenvolvimento · Infra · Admin</span><span data-en>Read · Development · Infra · Admin</span></div>
+        <ul class="feat">
+          <li><span data-pt>Quatro papéis cross-account no lugar de permissões avulsas</span><span data-en>Four cross-account roles instead of one-off permissions</span></li>
+          <li><span data-pt>Validação começa em desenvolvimento, depois homologação</span><span data-en>Validation starts in development, then staging</span></li>
+          <li><span data-pt>Tags de ambiente, dono e sistema na criação dos recursos</span><span data-en>Environment, owner and system tags at resource creation</span></li>
+        </ul>
+        <div class="stack"><span class="stk">IAM</span><span class="stk">STS</span><span class="stk">Cross-account</span><span class="stk">MFA</span><span class="stk">Tagging</span><span class="stk">AWS CLI</span></div>
+      </div>
+    </div>
+
+    <div class="subhead"><span data-pt>Plataformas que eu criei</span><span data-en>Platforms I built</span></div>
+    <div class="proj-grid">
+      <div class="proj app">
+        <img class="shot" src="assets/atlas.webp" width="1080" height="622" loading="lazy" alt="Painel inicial do Atlas com dados fictícios">
+        <div class="in">
+          <div class="proj-top"><div><h3>Atlas</h3><div class="ptag"><span data-pt>Base de conhecimento · Governança</span><span data-en>Knowledge base · Governance</span></div></div><span class="status prod"><span data-pt>EM PRODUÇÃO</span><span data-en>IN PRODUCTION</span></span></div>
+          <p data-pt>Wiki auto-hospedada para times de TI. Resolve o problema da documentação velha que parece atual: cada página tem dono e prazo de revisão, e a obsoleta aponta para a substituta.</p>
+          <p data-en>Self-hosted wiki for IT teams. It tackles outdated documentation that looks current: every page has an owner and a review date, and obsolete pages point to their replacement.</p>
+          <ul class="feat">
+            <li><span data-pt>Runbooks com checklist executável e diagramas Mermaid</span><span data-en>Runbooks with executable checklists and Mermaid diagrams</span></li>
+            <li><span data-pt>Cofre cifrado para senhas, com permissão e auditoria</span><span data-en>Encrypted vault for passwords, with permissions and audit trail</span></li>
+            <li><span data-pt>Backup com ensaio de restauração automático</span><span data-en>Backups with automated restore rehearsal</span></li>
+            <li><span data-pt>Verificação adversarial: 34 ataques contra as próprias regras de acesso</span><span data-en>Adversarial checks: 34 attacks against its own access rules</span></li>
+          </ul>
+          <div class="stack"><span class="stk">Next.js</span><span class="stk">TypeScript</span><span class="stk">PostgreSQL</span><span class="stk">Prisma</span><span class="stk">Docker</span><span class="stk">Helm</span><span class="stk">Prometheus</span></div>
+        </div>
+      </div>
+      <div class="proj app">
+        <img class="shot" src="assets/interviewlab.webp" width="1080" height="622" loading="lazy" alt="Questão de cloud no InterviewLab com a resposta corrigida">
+        <div class="in">
+          <div class="proj-top"><div><h3>InterviewLab</h3><div class="ptag"><span data-pt>Entrevistas técnicas · Capacitação</span><span data-en>Technical interviews · Training</span></div></div><span class="status prod"><span data-pt>EM PRODUÇÃO</span><span data-en>IN PRODUCTION</span></span></div>
+          <p data-pt>Plataforma de avaliação técnica para TI, do suporte à nuvem. A pessoa recebe um código de uso único, resolve cenários reais e tem retorno didático a cada resposta. O time também usa para estudar.</p>
+          <p data-en>Technical assessment platform for IT, from support to cloud. Each person gets a single-use code, works through real scenarios and receives didactic feedback on every answer. The team also uses it to study.</p>
+          <ul class="feat">
+            <li><span data-pt>48 módulos e mais de 3.900 questões e simulações</span><span data-en>48 modules and 3,900+ questions and simulations</span></li>
+            <li><span data-pt>Simulados de seis certificações AWS e Azure</span><span data-en>Practice exams for six AWS and Azure certifications</span></li>
+            <li><span data-pt>Painel com correção, relatórios e ranking da evolução do time</span><span data-en>Dashboard with grading, reports and a team progress ranking</span></li>
+            <li><span data-pt>Trilhas de estudo por função, do júnior ao sênior</span><span data-en>Study tracks per role, from junior to senior</span></li>
+          </ul>
+          <div class="stack"><span class="stk">Node.js</span><span class="stk">Express</span><span class="stk">PostgreSQL</span><span class="stk">Docker</span><span class="stk">JWT</span><span class="stk">Claude Code</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subhead"><span data-pt>Observabilidade, redes &amp; infraestrutura</span><span data-en>Observability, networking &amp; infrastructure</span></div>
+    <div class="proj-grid">
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h12a2.25 2.25 0 002.25-2.25V3M2.25 3h19.5M8.25 21l1-4.5m6.5 4.5l-1-4.5M7.5 12l3-3 2.25 2.25L16.5 7.5"/></svg></span>
+          <div><h3><span data-pt>Dashboards de NOC como código</span><span data-en>NOC Dashboards as Code</span></h3><div class="ptag"><span data-pt>Observabilidade · Zabbix + Grafana</span><span data-en>Observability · Zabbix + Grafana</span></div></div>
+        </div>
+        <p data-pt>Painéis para a TV do NOC gerados por scripts em Python, todos com a mesma identidade visual: mapa do datacenter, topologia de switches, links, servidores, firewalls e túneis VPN.</p>
+        <p data-en>NOC wall dashboards generated by Python scripts, all sharing one visual identity: datacenter map, switch topology, links, servers, firewalls and VPN tunnels.</p>
+        <div class="arch">Zabbix API → Python → Grafana JSON → <span data-pt>TV do NOC</span><span data-en>NOC wall</span></div>
+        <ul class="feat">
+          <li><span data-pt>Descobre hosts e interfaces pela API do Zabbix</span><span data-en>Discovers hosts and interfaces through the Zabbix API</span></li>
+          <li><span data-pt>Topologia em cascata com tráfego dos uplinks</span><span data-en>Cascading topology with uplink traffic</span></li>
+          <li><span data-pt>Mudou o ambiente, basta gerar de novo</span><span data-en>Environment changed? Just regenerate</span></li>
+        </ul>
+        <div class="stack"><span class="stk">Python</span><span class="stk">Grafana</span><span class="stk">Canvas</span><span class="stk">Zabbix API</span><span class="stk">SNMP</span></div>
+      </div>
 
       <div class="proj">
         <div class="proj-top">
@@ -351,17 +541,6 @@
 
       <div class="proj">
         <div class="proj-top">
-          <span class="proj-ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"/></svg></span>
-          <div><h3>Interview</h3><div class="ptag"><span data-pt>Plataforma interna · IA</span><span data-en>Internal platform · AI</span></div></div>
-          <span class="wip"><span data-pt>EM DESENVOLVIMENTO</span><span data-en>IN PROGRESS</span></span>
-        </div>
-        <p data-pt>Ferramenta em desenvolvimento para entrevistas, estudo e evolução técnica do time, construída sobre o Claude Code. Foco em padronizar avaliações e acelerar o aprendizado contínuo da equipe.</p>
-        <p data-en>Tool under development for interviews, study, and the team's technical growth, built on top of Claude Code. Focused on standardizing assessments and accelerating the team's continuous learning.</p>
-        <div class="stack"><span class="stk">Claude Code</span><span class="stk">AI Agents</span><span class="stk"><span data-pt>Automação</span><span data-en>Automation</span></span></div>
-      </div>
-
-      <div class="proj">
-        <div class="proj-top">
           <span class="proj-ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 17.25v-.228a4.5 4.5 0 00-.12-1.03l-2.268-9.64a3.375 3.375 0 00-3.285-2.602H7.923a3.375 3.375 0 00-3.285 2.602l-2.268 9.64a4.5 4.5 0 00-.12 1.03v.228m19.5 0a3 3 0 01-3 3H5.25a3 3 0 01-3-3m19.5 0a3 3 0 00-3-3H5.25a3 3 0 00-3 3m16.5 0h.008v.008h-.008v-.008zm-3 0h.008v.008h-.008v-.008z"/></svg></span>
           <div><h3><span data-pt>Migração VMware/Proxmox → Hyper-V</span><span data-en>VMware/Proxmox → Hyper-V Migration</span></h3><div class="ptag"><span data-pt>Virtualização &amp; DR</span><span data-en>Virtualization &amp; DR</span></div></div>
         </div>
@@ -374,23 +553,6 @@
           <li><span data-pt>Réplica em servidor Hyper-V secundário (DR) com snapshots e backups automáticos</span><span data-en>Replication to a secondary Hyper-V server (DR) with automated snapshots and backups</span></li>
         </ul>
         <div class="stack"><span class="stk">Hyper-V</span><span class="stk">VMware</span><span class="stk">Proxmox</span><span class="stk">QEMU / qemu-img</span><span class="stk">Hyper-V Replica</span><span class="stk">LVM</span></div>
-      </div>
-
-      <div class="proj">
-        <div class="proj-top">
-          <span class="proj-ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-9 9h18"/></svg></span>
-          <div><h3><span data-pt>Servidor Privado Perfect World</span><span data-en>Perfect World Private Server</span></h3><div class="ptag">pwrise.com · AWS · Linux · 2018</div></div>
-        </div>
-        <p data-pt>Criação e hospedagem completa, do zero, de um servidor privado do MMORPG Perfect World na AWS — infraestrutura, banco, daemons do jogo, painéis de administração e cliente. Ficou online por ~3 meses.</p>
-        <p data-en>Full from-scratch build and hosting of a Perfect World MMORPG private server on AWS — infrastructure, database, game daemons, admin panels and client. Ran live for ~3 months.</p>
-        <div class="arch">Client/Launcher → Route 53 → EC2 Ubuntu (authd · gamedbd · gs · MySQL · pwadmin) · <span data-pt>Site/painel em VPS separado</span><span data-en>Site/panel on separate VPS</span> → Backup</div>
-        <ul class="feat">
-          <li><span data-pt>AWS: EC2 + Elastic IP + Security Group + Route 53 + EBS criptografado</span><span data-en>AWS: EC2 + Elastic IP + Security Group + Route 53 + encrypted EBS</span></li>
-          <li><span data-pt>Ubuntu (libs 32-bit) + stack LAMP; pwadmin (contas/status) e iWeb (gestão gráfica de GM, chars e skills)</span><span data-en>Ubuntu (32-bit libs) + LAMP stack; pwadmin (accounts/status) and iWeb (graphical GM, char and skill management)</span></li>
-          <li><span data-pt>Hardening: SSH só por chave .pem via VPN, root sem acesso, serviços com usuário dedicado, fail2ban</span><span data-en>Hardening: SSH only via .pem key over VPN, root disabled, services under a dedicated user, fail2ban</span></li>
-          <li><span data-pt>Site e painel financeiro/de contas isolados em VPS separado; backups (MySQL + arquivos) via cron</span><span data-en>Site and financial/accounts panel isolated on a separate VPS; backups (MySQL + files) via cron</span></li>
-        </ul>
-        <div class="stack"><span class="stk">AWS EC2</span><span class="stk">Route 53</span><span class="stk">Elastic IP</span><span class="stk">EBS</span><span class="stk">Ubuntu</span><span class="stk">MySQL</span><span class="stk">Apache/PHP</span><span class="stk">fail2ban</span><span class="stk">OpenVPN</span><span class="stk">pwadmin</span></div>
       </div>
 
       <div class="proj">
@@ -427,18 +589,62 @@
         <a class="proj-link" href="https://github.com/j4oxdnp/vpn-proxy-wpad" target="_blank"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>GitHub</a>
       </div>
 
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-ic"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-9 9h18"/></svg></span>
+          <div><h3><span data-pt>Servidor Privado Perfect World</span><span data-en>Perfect World Private Server</span></h3><div class="ptag">pwrise.com · AWS · Linux · 2018</div></div>
+        </div>
+        <p data-pt>Criação e hospedagem completa, do zero, de um servidor privado do MMORPG Perfect World na AWS — infraestrutura, banco, daemons do jogo, painéis de administração e cliente. Ficou online por ~3 meses.</p>
+        <p data-en>Full from-scratch build and hosting of a Perfect World MMORPG private server on AWS — infrastructure, database, game daemons, admin panels and client. Ran live for ~3 months.</p>
+        <div class="arch">Client/Launcher → Route 53 → EC2 Ubuntu (authd · gamedbd · gs · MySQL · pwadmin) · <span data-pt>Site/painel em VPS separado</span><span data-en>Site/panel on separate VPS</span> → Backup</div>
+        <ul class="feat">
+          <li><span data-pt>AWS: EC2 + Elastic IP + Security Group + Route 53 + EBS criptografado</span><span data-en>AWS: EC2 + Elastic IP + Security Group + Route 53 + encrypted EBS</span></li>
+          <li><span data-pt>Ubuntu (libs 32-bit) + stack LAMP; pwadmin (contas/status) e iWeb (gestão gráfica de GM, chars e skills)</span><span data-en>Ubuntu (32-bit libs) + LAMP stack; pwadmin (accounts/status) and iWeb (graphical GM, char and skill management)</span></li>
+          <li><span data-pt>Hardening: SSH só por chave .pem via VPN, root sem acesso, serviços com usuário dedicado, fail2ban</span><span data-en>Hardening: SSH only via .pem key over VPN, root disabled, services under a dedicated user, fail2ban</span></li>
+          <li><span data-pt>Site e painel financeiro/de contas isolados em VPS separado; backups (MySQL + arquivos) via cron</span><span data-en>Site and financial/accounts panel isolated on a separate VPS; backups (MySQL + files) via cron</span></li>
+        </ul>
+        <div class="stack"><span class="stk">AWS EC2</span><span class="stk">Route 53</span><span class="stk">Elastic IP</span><span class="stk">EBS</span><span class="stk">Ubuntu</span><span class="stk">MySQL</span><span class="stk">Apache/PHP</span><span class="stk">fail2ban</span><span class="stk">OpenVPN</span><span class="stk">pwadmin</span></div>
+      </div>
+
     </div>
 
-    <div class="subhead"><span data-pt>Mais implantações · 2025–2026</span><span data-en>More deployments · 2025–2026</span></div>
+    <div class="subhead"><span data-pt>Mais implantações · 2018–2026</span><span data-en>More deployments · 2018–2026</span></div>
     <div class="mini-carousel">
     <div class="mini-page active proj-mini-grid" data-mpage="0">
+      <div class="pmini">
+        <div class="pmh"><span class="pmt"><span data-pt>Upgrade de plataforma do ERP</span><span data-en>ERP Platform Upgrade</span></span><span class="pmmeta">2026<span class="status prod">PROD</span></span></div>
+        <div class="pmd"><span data-pt>Upgrade in-place do sistema operacional e do banco de dados em EC2, validado antes em homologação e com runbook de retorno.</span><span data-en>In-place upgrade of the operating system and database on EC2, first validated in staging, with a rollback runbook.</span></div>
+        <div class="stack"><span class="stk">EC2</span><span class="stk">Windows Server</span><span class="stk">SQL Server</span><span class="stk">AMI</span></div>
+      </div>
+      <div class="pmini">
+        <div class="pmh"><span class="pmt"><span data-pt>Migração para Zabbix 8.0 LTS</span><span data-en>Zabbix 8.0 LTS Migration</span></span><span class="pmmeta">2026<span class="status prod">PROD</span></span></div>
+        <div class="pmd"><span data-pt>Servidor novo, tuning revisado e transição de todo o ambiente monitorado.</span><span data-en>New server, reviewed tuning and transition of the whole monitored environment.</span></div>
+        <div class="stack"><span class="stk">Zabbix 8.0</span><span class="stk">Ubuntu</span><span class="stk">MySQL</span><span class="stk">Grafana</span></div>
+      </div>
+      <div class="pmini">
+        <div class="pmh"><span class="pmt"><span data-pt>Alertas no Microsoft Teams</span><span data-en>Microsoft Teams Alerting</span></span><span class="pmmeta">2024–2026<span class="status prod">PROD</span></span></div>
+        <div class="pmd"><span data-pt>Alertas de monitoramento e de segurança chegam ao chat do time como cartões legíveis, via Power Automate.</span><span data-en>Monitoring and security alerts reach the team chat as readable cards, through Power Automate.</span></div>
+        <div class="stack"><span class="stk">Power Automate</span><span class="stk">Adaptive Cards</span><span class="stk">Zabbix</span><span class="stk">Teams</span></div>
+      </div>
+      <div class="pmini">
+        <div class="pmh"><span class="pmt"><span data-pt>Distribuição de agentes em escala</span><span data-en>Agent Rollout at Scale</span></span><span class="pmmeta">2026<span class="status prod">PROD</span></span></div>
+        <div class="pmd"><span data-pt>Instalação e inventário de agentes em mais de mil estações via SCCM, com script que devolve o motivo de cada falha.</span><span data-en>Agent installation and inventory on 1,000+ workstations through SCCM, with a script that reports why each failure happened.</span></div>
+        <div class="stack"><span class="stk">SCCM</span><span class="stk">PowerShell</span><span class="stk">Run Scripts</span></div>
+      </div>
+      <div class="pmini">
+        <div class="pmh"><span class="pmt"><span data-pt>Gestão de atualizações</span><span data-en>Update Management</span></span><span class="pmmeta">2026<span class="status prod">PROD</span></span></div>
+        <div class="pmd"><span data-pt>Atualização contínua do parque de servidores Windows, com relação de KBs e CVEs alimentando cada mudança aprovada em comitê.</span><span data-en>Continuous updating of the Windows server fleet, with a KB and CVE matrix feeding each change approved by the board.</span></div>
+        <div class="stack"><span class="stk">Windows Server</span><span class="stk">WSUS</span><span class="stk">CAB / ITIL</span></div>
+      </div>
       <div class="pmini">
         <div class="pmh"><span class="pmt"><span data-pt>Integração Google + M365 + Entra ID</span><span data-en>Google + M365 + Entra ID</span></span><span class="pmmeta">2026<span class="status prod">PROD</span></span></div>
         <div class="pmd"><span data-pt>SSO e sincronização AD → Google Workspace (GCDS) preservando o fluxo MX de e-mail existente.</span><span data-en>SSO and AD → Google Workspace sync (GCDS) while preserving the existing email MX flow.</span></div>
         <div class="stack"><span class="stk">GCDS</span><span class="stk">Entra ID</span><span class="stk">Microsoft 365</span><span class="stk">Google Workspace</span><span class="stk">SAML</span><span class="stk">DNS</span></div>
       </div>
+    </div>
+    <div class="mini-page proj-mini-grid" data-mpage="1">
       <div class="pmini">
-        <div class="pmh"><span class="pmt"><span data-pt>Upgrade de Arquitetura · TOTVS RM</span><span data-en>Architecture Upgrade · TOTVS RM</span></span><span class="pmmeta">2026<span class="status lab"><span data-pt>EM DEV</span><span data-en>IN DEV</span></span></span></div>
+        <div class="pmh"><span class="pmt"><span data-pt>Upgrade de Arquitetura · TOTVS RM</span><span data-en>Architecture Upgrade · TOTVS RM</span></span><span class="pmmeta">2026<span class="status prod">PROD</span></span></div>
         <div class="pmd"><span data-pt>Redesenho da arquitetura do ERP TOTVS RM para upgrade, provisionado como código via Terraform (IaC).</span><span data-en>Redesign of the TOTVS RM ERP architecture for upgrade, provisioned as code via Terraform (IaC).</span></div>
         <div class="stack"><span class="stk">TOTVS RM</span><span class="stk">Terraform</span><span class="stk">IaC</span></div>
       </div>
@@ -457,8 +663,6 @@
         <div class="pmd"><span data-pt>Autenticação do Wi-Fi corporativo integrada ao Active Directory via RADIUS, com APs FortiAP.</span><span data-en>Corporate Wi-Fi authentication integrated with Active Directory via RADIUS, using FortiAP access points.</span></div>
         <div class="stack"><span class="stk">Windows NPS</span><span class="stk">RADIUS</span><span class="stk">Active Directory</span><span class="stk">FortiAP</span></div>
       </div>
-    </div>
-    <div class="mini-page proj-mini-grid" data-mpage="1">
       <div class="pmini">
         <div class="pmh"><span class="pmt"><span data-pt>Provisionamento de Usuários</span><span data-en>User Provisioning</span></span><span class="pmmeta">2025<span class="status prod">PROD</span></span></div>
         <div class="pmd"><span data-pt>Automação da criação de usuários no AD: Forms → aprovação → Power Automate Desktop → PowerShell → AD.</span><span data-en>Automated AD user creation: Forms → approval → Power Automate Desktop → PowerShell → AD.</span></div>
@@ -469,6 +673,8 @@
         <div class="pmd"><span data-pt>Dashboard Grafana consumindo entidades Service do Zabbix para visualização consolidada de SLA.</span><span data-en>Grafana dashboard consuming Zabbix Service entities for consolidated SLA visualization.</span></div>
         <div class="stack"><span class="stk">Grafana</span><span class="stk">Zabbix Services</span><span class="stk">SLA</span></div>
       </div>
+    </div>
+    <div class="mini-page proj-mini-grid" data-mpage="2">
       <div class="pmini">
         <div class="pmh"><span class="pmt"><span data-pt>Monitoramento LVM-Thin (Proxmox)</span><span data-en>LVM-Thin Monitoring (Proxmox)</span></span><span class="pmmeta">2025<span class="status prod">PROD</span></span></div>
         <div class="pmd"><span data-pt>Script coletando uso do Thin Pool enviado ao Zabbix, evitando indisponibilidade por esgotamento de storage.</span><span data-en>Script collecting Thin Pool usage into Zabbix, preventing outages from storage exhaustion.</span></div>
@@ -484,8 +690,6 @@
         <div class="pmd"><span data-pt>Consultas DMV para diagnóstico de locks e desempenho, com identificação rápida de sessões bloqueadoras.</span><span data-en>DMV queries for lock and performance diagnostics, quickly identifying blocking sessions.</span></div>
         <div class="stack"><span class="stk">SQL Server</span><span class="stk">DMV</span><span class="stk">T-SQL</span></div>
       </div>
-    </div>
-    <div class="mini-page proj-mini-grid" data-mpage="2">
       <div class="pmini">
         <div class="pmh"><span class="pmt"><span data-pt>GLPI · Gestão de Ativos</span><span data-en>GLPI · Asset Management</span></span><span class="pmmeta">2022–2024<span class="status prod">PROD</span></span></div>
         <div class="pmd"><span data-pt>Implantação do GLPI para inventário, gestão de ativos de TI e central de chamados na Kenlo.</span><span data-en>GLPI deployment for inventory, IT asset management and service desk at Kenlo.</span></div>
@@ -518,36 +722,62 @@
       <div class="job">
         <div class="job-head">
           <div><span class="job-role"><span data-pt>Especialista de Infraestrutura</span><span data-en>Infrastructure Specialist</span></span> · <span class="job-co">São Leopoldo Mandic</span></div>
-          <span class="job-date">jan/2026 — <span data-pt>atual</span><span data-en>present</span></span>
+          <span class="job-date"><span data-pt>jan/2026 — atual</span><span data-en>Jan 2026 — present</span></span>
         </div>
         <div class="job-loc">Campinas, SP · <span data-pt>Ensino &amp; Saúde</span><span data-en>Education &amp; Healthcare</span></div>
         <ul data-pt>
           <li><b>Liderança Técnica:</b> lidero <span class="metric">2 analistas N3</span> e dou suporte a um time de <span class="metric">10 profissionais N2</span>, do planejamento à entrega de projetos de infraestrutura e cloud.</li>
-          <li><b>Cloud &amp; FinOps:</b> gestão e automação de ambiente <b>AWS &amp; Azure</b>, com práticas de FinOps que reduziram custos em <span class="metric">US$ 26 mil/mês</span>.</li>
-          <li><b>Observabilidade:</b> dashboards Zabbix + Grafana que elevaram a disponibilidade de servidores e serviços internos a <span class="metric">99,996%</span>.</li>
-          <li><b>Acesso Remoto Seguro:</b> implantei gateway Guacamole (LDAP + MFA) eliminando exposição direta de portas RDP/SSH.</li>
-          <li><b>Segurança:</b> gestão de endpoint com SentinelOne XDR e correlação de eventos em <span class="metric">1.200</span> ativos.</li>
         </ul>
         <ul data-en>
           <li><b>Technical Leadership:</b> lead <span class="metric">2 N3 engineers</span> and support a team of <span class="metric">10 N2 professionals</span>, from planning to delivery of infrastructure and cloud projects.</li>
-          <li><b>Cloud &amp; FinOps:</b> management and automation of <b>AWS &amp; Azure</b> environments, applying FinOps practices that cut costs by <span class="metric">US$ 26k/month</span>.</li>
+        </ul>
+        <div class="jl"><span data-pt>Cloud · AWS &amp; Azure</span><span data-en>Cloud · AWS &amp; Azure</span></div>
+        <div>
+        <ul data-pt>
+          <li><b>AWS no dia a dia:</b> administro contas de produção, homologação e desenvolvimento, com EC2, RDS, ECS, S3, EFS, VPC, balanceadores, Route 53, certificados e IAM.</li>
+          <li><b>Sistemas críticos na nuvem:</b> sustento o ERP e os portais na AWS, incluindo upgrades de sistema e banco, redimensionamento e janelas de mudança.</li>
+          <li><b>FinOps:</b> criei a rotina automatizada (CUR, Python, Fargate e Terraform) e conduzi a otimização que reduziu a fatura mensal em <span class="metric">33%</span> entre agosto e novembro de 2026.</li>
+          <li><b>Continuidade:</b> Disaster Recovery do ERP em Terraform, imagens diárias e restauração com AWS Backup.</li>
+          <li><b>Segurança na nuvem:</b> AWS WAF, GuardDuty, análise de CloudTrail e desenho de acesso multi-conta com menor privilégio.</li>
+          <li><b>Rede híbrida:</b> VPN site-to-site entre a matriz e a AWS, roteamento e DNS interno entre os dois ambientes.</li>
+          <li><b>Azure, Entra ID e Microsoft 365:</b> identidade híbrida, SSO/SAML, MFA, registros de aplicativo com permissão mínima e integração com Google Workspace.</li>
+        </ul>
+        <ul data-en>
+          <li><b>Day-to-day AWS:</b> I run production, staging and development accounts, with EC2, RDS, ECS, S3, EFS, VPC, load balancers, Route 53, certificates and IAM.</li>
+          <li><b>Critical systems in the cloud:</b> I keep the ERP and portals running on AWS, including OS and database upgrades, rightsizing and change windows.</li>
+          <li><b>FinOps:</b> built the automated routine (CUR, Python, Fargate and Terraform) and led the optimization that cut the monthly bill by <span class="metric">33%</span> between August and November 2026.</li>
+          <li><b>Continuity:</b> ERP disaster recovery in Terraform, daily images and restores with AWS Backup.</li>
+          <li><b>Cloud security:</b> AWS WAF, GuardDuty, CloudTrail analysis and least-privilege multi-account access design.</li>
+          <li><b>Hybrid networking:</b> site-to-site VPN between headquarters and AWS, routing and internal DNS across both environments.</li>
+          <li><b>Azure, Entra ID and Microsoft 365:</b> hybrid identity, SSO/SAML, MFA, least-privilege app registrations and Google Workspace integration.</li>
+        </ul>
+        </div>
+        <div class="jl"><span data-pt>Infraestrutura, observabilidade &amp; segurança</span><span data-en>Infrastructure, observability &amp; security</span></div>
+        <div>
+        <ul data-pt>
+          <li><b>Plataformas internas:</b> criei e coloquei em produção o Atlas (base de conhecimento) e o InterviewLab (avaliação e capacitação técnica).</li>
+          <li><b>Observabilidade:</b> dashboards Zabbix + Grafana que elevaram a disponibilidade de servidores e serviços internos a <span class="metric">99,996%</span>.</li>
+          <li><b>Acesso Remoto Seguro:</b> implantei gateway Guacamole (LDAP + MFA) eliminando exposição direta de portas RDP/SSH.</li>
+          <li><b>Segurança:</b> gestão de EDR/XDR e correlação de eventos em <span class="metric">mais de mil</span> endpoints.</li>
+        </ul>
+        <ul data-en>
+          <li><b>Internal platforms:</b> built and shipped to production Atlas (knowledge base) and InterviewLab (technical assessment and training).</li>
           <li><b>Observability:</b> Zabbix + Grafana dashboards that raised availability of internal servers and services to <span class="metric">99.996%</span>.</li>
           <li><b>Secure Remote Access:</b> deployed a Guacamole gateway (LDAP + MFA), eliminating direct exposure of RDP/SSH ports.</li>
-          <li><b>Security:</b> endpoint management with SentinelOne XDR and event correlation across <span class="metric">1,200</span> assets.</li>
+          <li><b>Security:</b> EDR/XDR management and event correlation across <span class="metric">1,000+</span> endpoints.</li>
         </ul>
+        </div>
         <ul class="collapsed" data-extra data-pt>
           <li><b>Infraestrutura:</b> Windows/Linux Server, AD, DNS, DHCP, RDS, WSUS, SCCM, ADFS, LAPS, RADIUS, TSG, Print/FileServer.</li>
           <li><b>Virtualização:</b> Hyper-V, VMware, Proxmox e containers (Docker).</li>
           <li><b>Storage &amp; Backup:</b> estratégias com Veeam e Ahsay + validação de Disaster Recovery.</li>
-          <li><b>Automação:</b> PowerShell e Shell Script para automação e integração de sistemas.</li>
-          <li><b>Microsoft 365:</b> administração, políticas de segurança e integração com AD local.</li>
+          <li><b>Automação:</b> Python, PowerShell e Shell Script para automação e integração de sistemas.</li>
         </ul>
         <ul class="collapsed" data-extra data-en>
           <li><b>Infrastructure:</b> Windows/Linux Server, AD, DNS, DHCP, RDS, WSUS, SCCM, ADFS, LAPS, RADIUS, TSG, Print/FileServer.</li>
           <li><b>Virtualization:</b> Hyper-V, VMware, Proxmox and containers (Docker).</li>
           <li><b>Storage &amp; Backup:</b> Veeam and Ahsay strategies + Disaster Recovery validation.</li>
-          <li><b>Automation:</b> PowerShell and Shell Script for system automation and integration.</li>
-          <li><b>Microsoft 365:</b> administration, security policies and integration with local AD.</li>
+          <li><b>Automation:</b> Python, PowerShell and Shell Script for system automation and integration.</li>
         </ul>
         <button class="more-btn" onclick="toggleMore(this)"><span data-pt>+ ver mais</span><span data-en>+ show more</span></button>
       </div>
@@ -555,25 +785,25 @@
       <div class="job sub">
         <div class="job-head">
           <div><span class="job-role"><span data-pt>Analista de Infraestrutura Sênior</span><span data-en>Senior Infrastructure Analyst</span></span> · <span class="job-co">São Leopoldo Mandic</span></div>
-          <span class="job-date">jul/2024 — jan/2026</span>
+          <span class="job-date"><span data-pt>jul/2024 — jan/2026</span><span data-en>Jul 2024 — Jan 2026</span></span>
         </div>
         <div class="job-loc">Campinas, SP</div>
         <ul data-pt>
           <li>Coordenação técnica de projetos de infraestrutura e cloud em ambiente híbrido on-premises + AWS.</li>
           <li>Administração de servidores Windows/Linux, virtualização (Hyper-V, VMware, Proxmox) e containers Docker.</li>
-          <li>Monitoramento com Zabbix + Grafana; backup com Veeam e Ahsay; segurança com SentinelOne.</li>
+          <li>Monitoramento com Zabbix + Grafana; backup com Veeam e Ahsay; segurança de endpoint com EDR.</li>
         </ul>
         <ul data-en>
           <li>Technical coordination of infrastructure and cloud projects in a hybrid on-premises + AWS environment.</li>
           <li>Administration of Windows/Linux servers, virtualization (Hyper-V, VMware, Proxmox) and Docker containers.</li>
-          <li>Monitoring with Zabbix + Grafana; backup with Veeam and Ahsay; security with SentinelOne.</li>
+          <li>Monitoring with Zabbix + Grafana; backup with Veeam and Ahsay; endpoint security with EDR.</li>
         </ul>
       </div>
 
       <div class="job">
         <div class="job-head">
           <div><span class="job-role"><span data-pt>Analista de Infraestrutura Sênior</span><span data-en>Senior Infrastructure Analyst</span></span> · <span class="job-co">Kenlo</span></div>
-          <span class="job-date">set/2022 — jun/2024</span>
+          <span class="job-date"><span data-pt>set/2022 — jun/2024</span><span data-en>Sep 2022 — Jun 2024</span></span>
         </div>
         <div class="job-loc">Campinas, SP · <span data-pt>Tecnologia / SaaS</span><span data-en>Technology / SaaS</span></div>
         <ul data-pt>
@@ -593,7 +823,7 @@
       <div class="job faded">
         <div class="job-head">
           <div><span class="job-role"><span data-pt>Analista de Infraestrutura Pleno</span><span data-en>Infrastructure Analyst</span></span> · <span class="job-co">Kenlo</span></div>
-          <span class="job-date">mai/2021 — set/2022</span>
+          <span class="job-date"><span data-pt>mai/2021 — set/2022</span><span data-en>May 2021 — Sep 2022</span></span>
         </div>
         <div class="job-loc">Campinas, SP</div>
         <ul data-pt><li>Administração de infraestrutura, servidores físicos e virtuais, monitoramento Zabbix + Grafana e suporte N1/N2/N3.</li></ul>
@@ -603,7 +833,7 @@
       <div class="job faded">
         <div class="job-head">
           <div><span class="job-role"><span data-pt>Técnico de Informática</span><span data-en>IT Technician</span></span> · <span class="job-co">Maternidade de Campinas</span></div>
-          <span class="job-date">dez/2018 — abr/2021</span>
+          <span class="job-date"><span data-pt>dez/2018 — abr/2021</span><span data-en>Dec 2018 — Apr 2021</span></span>
         </div>
         <div class="job-loc">Campinas, SP · <span data-pt>Saúde</span><span data-en>Healthcare</span></div>
         <ul data-pt><li>Suporte N1/N2, gestão de infraestrutura, AD, antivírus Kaspersky, firewall Sophos, backup Veeam e monitoramento Zabbix + Grafana.</li></ul>
@@ -613,17 +843,17 @@
       <button class="more-btn" onclick="toggleOld(this)" id="oldBtn"><span data-pt>+ experiências anteriores (2012–2018)</span><span data-en>+ earlier experience (2012–2018)</span></button>
       <div id="oldJobs" class="collapsed">
         <div class="job faded" style="margin-top:24px">
-          <div class="job-head"><div><span class="job-role"><span data-pt>Técnico de Informática</span><span data-en>IT Technician</span></span> · <span class="job-co">Beni Car</span></div><span class="job-date">abr/2015 — nov/2018</span></div>
+          <div class="job-head"><div><span class="job-role"><span data-pt>Técnico de Informática</span><span data-en>IT Technician</span></span> · <span class="job-co">Beni Car</span></div><span class="job-date"><span data-pt>abr/2015 — nov/2018</span><span data-en>Apr 2015 — Nov 2018</span></span></div>
           <ul data-pt><li>Suporte técnico, instalação e manutenção de servidores, AD, firewall, impressão (Windows/Ubuntu CUPS) e rede.</li></ul>
           <ul data-en><li>Technical support, server installation and maintenance, AD, firewall, print servers (Windows/Ubuntu CUPS) and networking.</li></ul>
         </div>
         <div class="job faded">
-          <div class="job-head"><div><span class="job-role"><span data-pt>Técnico de Informática</span><span data-en>IT Technician</span></span> · <span class="job-co">Merlin Video</span></div><span class="job-date">out/2014 — fev/2015</span></div>
+          <div class="job-head"><div><span class="job-role"><span data-pt>Técnico de Informática</span><span data-en>IT Technician</span></span> · <span class="job-co">Merlin Video</span></div><span class="job-date"><span data-pt>out/2014 — fev/2015</span><span data-en>Oct 2014 — Feb 2015</span></span></div>
           <ul data-pt><li>Suporte técnico, manutenção de equipamentos e infraestrutura de cabeamento.</li></ul>
           <ul data-en><li>Technical support, equipment maintenance and cabling infrastructure.</li></ul>
         </div>
         <div class="job faded">
-          <div class="job-head"><div><span class="job-role"><span data-pt>Jovem Aprendiz</span><span data-en>Apprentice</span></span> · <span class="job-co">PST Electronics — Pósitron</span></div><span class="job-date">out/2012 — set/2014</span></div>
+          <div class="job-head"><div><span class="job-role"><span data-pt>Jovem Aprendiz</span><span data-en>Apprentice</span></span> · <span class="job-co">PST Electronics — Pósitron</span></div><span class="job-date"><span data-pt>out/2012 — set/2014</span><span data-en>Oct 2012 — Sep 2014</span></span></div>
           <ul data-pt><li>Rotinas administrativas, cadastro no SAP, criação de relatórios e indicadores de negócio.</li></ul>
           <ul data-en><li>Administrative routines, SAP registration, report creation and business indicators.</li></ul>
         </div>
@@ -656,17 +886,17 @@
         </div>
       </div>
       <div>
-        <h3 style="font-family:'Sora';font-size:15px;margin-bottom:12px"><span data-pt>Idiomas</span><span data-en>Languages</span></h3>
-        <div class="edu-item"><h4>Português</h4><div class="cv" style="color:var(--muted);font-size:12.3px;font-family:'JetBrains Mono',monospace"><span data-pt>Nativo</span><span data-en>Native</span></div></div>
-        <div class="edu-item"><h4>English</h4><div class="cv" style="color:var(--muted);font-size:12.3px;font-family:'JetBrains Mono',monospace"><span data-pt>Intermediário / Técnico</span><span data-en>Intermediate / Technical</span></div></div>
-        <h3 style="font-family:'Sora';font-size:15px;margin:22px 0 10px"><span data-pt>Formação Contínua</span><span data-en>Continuous Learning</span> <span style="font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:12.5px">30+</span></h3>
+        <h3 style="font-family:'Sora',sans-serif;font-size:15px;margin-bottom:12px"><span data-pt>Idiomas</span><span data-en>Languages</span></h3>
+        <div class="edu-item"><h4><span data-pt>Português</span><span data-en>Portuguese</span></h4><div class="cv" style="color:var(--muted);font-size:12.3px;font-family:'JetBrains Mono',monospace"><span data-pt>Nativo</span><span data-en>Native</span></div></div>
+        <div class="edu-item"><h4><span data-pt>Inglês</span><span data-en>English</span></h4><div class="cv" style="color:var(--muted);font-size:12.3px;font-family:'JetBrains Mono',monospace"><span data-pt>Intermediário / Técnico</span><span data-en>Intermediate / Technical</span></div></div>
+        <h3 style="font-family:'Sora',sans-serif;font-size:15px;margin:22px 0 10px"><span data-pt>Formação Contínua</span><span data-en>Continuous Learning</span> <span style="font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:12.5px">30+</span></h3>
         <p style="font-size:13px;color:var(--muted)"><span data-pt>Cursos em AWS (Observability, ECS/EKS), Docker, Kubernetes, DevOps, pfSense, Cybersecurity, Bug Bounty e Liderança — Alura, AWS, DIO, Cisco, 4Linux, KubeDev e outros.</span><span data-en>Courses in AWS (Observability, ECS/EKS), Docker, Kubernetes, DevOps, pfSense, Cybersecurity, Bug Bounty and Leadership — Alura, AWS, DIO, Cisco, 4Linux, KubeDev and others.</span></p>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="note">// <span data-pt>portfólio &amp; cv · clareza, redes e nuvem</span><span data-en>portfolio &amp; cv · clarity, networking and cloud</span> · João Pedro Diniz · 2026</div>
+    <div class="note">// <span data-pt>portfólio &amp; cv · clareza, dados e nuvem</span><span data-en>portfolio &amp; cv · clarity, data and cloud</span> · João Pedro Diniz · 2027</div>
   </footer>
 </div>
 
@@ -697,7 +927,7 @@
     btn.querySelector('[data-en]').textContent = open?'– hide earlier':'+ earlier experience (2012–2018)';
     setLang(document.documentElement.lang==='en'?'en':'pt');
   }
-  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1});
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:0,rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
 
   /* network constellation background */
